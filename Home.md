@@ -9,6 +9,12 @@ git clone git@github.com:mymedia2/gcc
 cd gcc
 ```
 
+Прежде чем приступить к сборке, нужно установить требуемые зависимости
+```
+sudo apt-get build-deb gcc
+sudo apt-get install libgmp-dev libmpfr-dev libmpc-dev libisl-dev
+```
+
 Далее в соответсвии с инструкцией с официального сайта GCC ([Installing GCC: Configuration](https://gcc.gnu.org/install/configure.html)) создадим каталог `build`. Сборка будет осуществляться в нём.
 ```
 mkdir build
@@ -17,9 +23,9 @@ cd build
 
 И сконфигурируем сборку компилятора. Подробное описание опций можно прочитать в документации по ссылке выше. Если у тебя там 32-битная система, следует сменить архитектуру с `m64` на `m32`.
 ```
-../configure --disable-bootstrap --prefix="$PWD/usr" --program-prefix=my  \
---enable-languages=c,c++ --with-multilib-list=m64 --enable-targets=m64 --with-arch=native \
-CFLAGS="-ggdb3 -O0 -pipe" CXXFLAGS="-ggdb3 -O0 -pipe"
+../configure --disable-bootstrap --prefix="$PWD/usr" --program-prefix=my \
+--enable-languages=c,c++ --with-multilib-list=m64 --enable-targets=m64 \
+--with-arch=native CFLAGS="-ggdb3 -O0 -pipe" CXXFLAGS="-ggdb3 -O0 -pipe"
 ```
 
 Затем собственно сама сборка. Эта команда будет выполняться относительно долго, но на моей машине занала от силы не более часа.
