@@ -11,8 +11,8 @@ cd gcc
 
 Прежде чем приступить к сборке, нужно установить требуемые зависимости
 ```
-sudo apt-get build-deb gcc
-sudo apt-get install libgmp-dev libmpfr-dev libmpc-dev libisl-dev
+sudo apt-get build-dep gcc
+sudo apt-get install flex libgmp-dev libmpfr-dev libmpc-dev libisl-dev
 ```
 
 Далее в соответсвии с инструкцией с официального сайта GCC ([Installing GCC: Configuration](https://gcc.gnu.org/install/configure.html)) создадим каталог `build`. Сборка будет осуществляться в нём.
