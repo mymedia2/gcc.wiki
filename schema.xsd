@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
-           targetNamespace="https://gcc.gnu.org/diagnostics/0.1.1"
-           xmlns="https://gcc.gnu.org/diagnostics/0.1.1"
+           targetNamespace="https://gcc.gnu.org/XMLdiagnostics/0.1.1"
+           xmlns="https://gcc.gnu.org/XMLdiagnostics/0.1.1"
            elementFormDefault="qualified">
   <xs:annotation>
     <xs:documentation>
@@ -155,7 +155,7 @@
                 <xs:enumeration value="note" />
                 <xs:enumeration value="debug" />
                 <xs:enumeration value="pedantic warning" />
-                <xs:enumeration value="pedantic error" />
+                <xs:enumeration value="permission error" />
                 <xs:enumeration value="warning as error" />
               </xs:restriction>
             </xs:simpleType>
@@ -184,45 +184,36 @@
               </xs:annotation>
             </xs:element>
             <xs:element name="locations">
-              <xs:annotation>
-                <xs:documentation>
-                  Pointers to incorrect sites.
-                </xs:documentation>
-              </xs:annotation>
               <xs:complexType>
-                <xs:sequence>
-                  <xs:element name="mark" minOccurs="1" maxOccurs="unbounded">
-                    <xs:annotation>
-                      <xs:documentation>
-                        ...
-                      </xs:documentation>
-                    </xs:annotation>
+                <xs:annotation>
+                  <xs:documentation>
+                    Pointers to incorrect sites.
+                  </xs:documentation>
+                </xs:annotation>
+                <xs:choice maxOccurs="unbounded">
+                  <xs:element name="point" type="FullPosition" />
+                  <xs:element name="line" type="LinePosition" />
+                  <xs:element name="range">
                     <xs:complexType>
-                      <xs:attribute name="caret" type="Position">
-                        <xs:annotation>
-                          <xs:documentation>
-                            The position of caret mark.
-                          </xs:documentation>
-                        </xs:annotation>
-                      </xs:attribute>
-                      <xs:attribute name="start" type="Position">
-                        <xs:annotation>
-                          <xs:documentation>
-                            The starting position of the emphasis.
-                          </xs:documentation>
-                        </xs:annotation>
-                      </xs:attribute>
-                      <xs:attribute name="stop" type="Position">
-                        <xs:annotation>
-                          <xs:documentation>
-                            The ending position of the emphasis, including last
-                            character.
-                          </xs:documentation>
-                        </xs:annotation>
-                      </xs:attribute>
+                      <xs:sequence>
+                        <xs:element name="start" type="FullPosition">
+                          <xs:annotation>
+                            <xs:documentation>
+                              The start of emphasis segment.
+                            </xs:documentation>
+                          </xs:annotation>
+                        </xs:element>
+                        <xs:element name="stop" type="FullPosition">
+                          <xs:annotation>
+                            <xs:documentation>
+                              The end of emphasis segment.
+                            </xs:documentation>
+                          </xs:annotation>
+                        </xs:element>
+                      </xs:sequence>
                     </xs:complexType>
                   </xs:element>
-                </xs:sequence>
+                </xs:choice>
               </xs:complexType>
             </xs:element>
           </xs:all>
@@ -231,7 +222,7 @@
     </xs:sequence>
   </xs:complexType>
 
-  <xs:simpleType name="Position">
+  <xs:complexType name="LinePosition">
     <xs:annotation>
       <xs:documentation>
         Encodes the position of cursor in file. The first number is a line
@@ -239,10 +230,28 @@
         one.
       </xs:documentation>
     </xs:annotation>
-    <xs:restriction base="xs:token">
-      <xs:pattern value="[1-9][0-9]*(, ?[1-9][0-9]*)?" />
-    </xs:restriction>
-  </xs:simpleType>
+    <xs:attribute name="lineno" type="xs:positiveInteger" use="required">
+      <xs:annotation>
+        <xs:documentation>
+          The position of caret mark.
+        </xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+  </xs:complexType>
+
+  <xs:complexType name="FullPosition">
+    <xs:complexContent>
+      <xs:extension base="LinePosition">
+        <xs:attribute name="column" type="xs:positiveInteger">
+          <xs:annotation>
+            <xs:documentation>
+              ...
+            </xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
 
   <xs:complexType name="Text" mixed="true">
     <xs:annotation>
