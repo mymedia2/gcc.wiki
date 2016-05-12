@@ -12,7 +12,7 @@
 	<report>
 		<diagnostic kind="error">
 			<context>In function <pre>main</pre></context>
-			<text>to few arguments to function <pre>foo</pre></text>
+			<description>to few arguments to function <pre>foo</pre></description>
 			<sources>
 				<file>
 					<filename>./simple.c</filename>
@@ -27,7 +27,7 @@
 			</sources>
 			<notes>
 				<diagnostic kind="note">
-					<text>declared here</text>
+					<description>declared here</description>
 					<sources>
 						<file>
 							<filename>./simple.c</filename>
@@ -60,7 +60,7 @@
 				</file>
 			</includedFrom>
 			<context>In function <pre>foo</pre></context>
-			<text>invalid operands to binary + (have <pre>char *</pre> and <pre>char *</pre>)</text>
+			<description>invalid operands to binary + (have <pre>char *</pre> and <pre>char *</pre>)</description>
 			<sources>
 				<file>
 					<filename>./header2.h</filename>
@@ -73,7 +73,7 @@
 
 		<diagnostic kind="error">
 			<context>In function <pre>foo</pre></context>
-			<text>too few arguments to function <pre>foo</pre></text>
+			<description>too few arguments to function <pre>foo</pre></description>
 			<sources>
 				<file>
 					<filename>./macro.c</filename>
@@ -88,7 +88,7 @@
 			</sources>
 			<notes>
 				<diagnostic kind="note">
-					<text>in expansion of macro <pre>FOO</pre></text>
+					<description>in expansion of macro <pre>FOO</pre></description>
 					<sources>
 						<file>
 							<filename>./macro.c</filename>
@@ -103,7 +103,7 @@
 					</sources>
 				</diagnostic>
 				<diagnostic kind="note">
-					<text>in expansion of macro <pre>BAR</pre></text>
+					<description>in expansion of macro <pre>BAR</pre></description>
 					<sources>
 						<file>
 							<filename>./macro.c</filename>
@@ -118,7 +118,7 @@
 					</sources>
 				</diagnostic>
 				<diagnostic kind="note">
-					<text>in expansion of macro <pre>BAZ</pre></text>
+					<description>in expansion of macro <pre>BAZ</pre></description>
 					<sources>
 						<file>
 							<filename>./macro.c</filename>
@@ -133,7 +133,7 @@
 					</sources>
 				</diagnostic>
 				<diagnostic kind="note">
-					<text>declared here</text>
+					<description>declared here</description>
 					<sources>
 						<file>
 							<filename>./macro.c</filename>
@@ -152,7 +152,7 @@
 
 		<diagnostic kind="warning">
 			<context>In function <pre>main</pre></context>
-			<text>format <pre>%f</pre> expects argument of type <pre>double</pre>, but argument 2 has type <pre>int</pre></text>
+			<description>format <pre>%f</pre> expects argument of type <pre>double</pre>, but argument 2 has type <pre>int</pre></description>
 			<option>-Wformat=</option>
 			<sources>
 				<file>

@@ -98,7 +98,7 @@
                 </xs:documentation>
               </xs:annotation>
             </xs:element>
-            <xs:element name="text" type="Text">
+            <xs:element name="description" type="Text">
               <xs:annotation>
                 <xs:documentation>
                   The main text description of diagnostic.
